@@ -83,48 +83,51 @@ const EventList = ({ data, error, setFinalData, completeData }) => {
             </select>
           </div>
         </div>
-        <div id="event-cards">
-          <div className="row justify-content-center my-4">
-            {data?.length > 0 && !error ? (
-              data.map((event) => (
-                <div
-                  className="card rounded px-0 col-md-4 my-2 mx-4 text-center"
-                  style={{ width: "22rem" }}
-                  key={event._id}
-                >
-                  <img
-                    src={event.imageUrl}
-                    className="card-img-top img-fluid"
-                    alt="card-img"
-                  />
-                  <div className="card-body">
-                    <h5 className="card-title m-1">{event.title}</h5>
-                    <p className="card-text m-1">
-                      {formatDate(event.sessionStartTime)}
-                    </p>
-                    {event.type == "Online" ? (
-                      <button className="btn btn-success">Online</button>
-                    ) : (
-                      <button className="btn btn-outline-secondary">
-                        Offline
-                      </button>
-                    )}
-                  </div>
-                  <NavLink
-                    className="btn btn-primary m-3"
-                    to={`/event/${event._id}`}
-                  >
-                    Check Details
-                  </NavLink>
-                </div>
-              ))
-            ) : error ? (
-              <h2>Some error occurred in fetching data.</h2>
+        // ...existing code...
+<div id="event-cards">
+  <div className="row justify-content-center my-4 gx-4 gy-4">
+    {data?.length > 0 && !error ? (
+      data.map((event) => (
+        <div
+          className="card rounded px-0 col-md-4 text-center"
+          style={{ width: "22rem", margin: "16px 8px" }}
+          key={event._id}
+        >
+          <img
+            src={event.imageUrl}
+            className="card-img-top img-fluid"
+            alt="card-img"
+            style={{ objectFit: "cover", height: "200px" }}
+          />
+          <div className="card-body">
+            <h5 className="card-title m-2">{event.title}</h5>
+            <p className="card-text m-2">
+              {formatDate(event.sessionStartTime)}
+            </p>
+            {event.type == "Online" ? (
+              <button className="btn btn-success my-2">Online</button>
             ) : (
-              <h2>Loading...</h2>
+              <button className="btn btn-outline-secondary my-2">
+                Offline
+              </button>
             )}
           </div>
+          <NavLink
+            className="btn btn-primary mb-3 mt-1"
+            to={`/event/${event._id}`}
+          >
+            Check Details
+          </NavLink>
         </div>
+      ))
+    ) : error ? (
+      <h2>Some error occurred in fetching data.</h2>
+    ) : (
+      <h2>Loading...</h2>
+    )}
+  </div>
+</div>
+
       </div>
     </div>
   );
