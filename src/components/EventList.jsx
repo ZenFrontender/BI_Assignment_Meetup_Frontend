@@ -83,7 +83,7 @@ const EventList = ({ data, error, setFinalData, completeData }) => {
             </select>
           </div>
         </div>
-        // ...existing code...
+        
 <div id="event-cards">
   <div className="row justify-content-center my-4 gx-4 gy-4">
     {data?.length > 0 && !error ? (
